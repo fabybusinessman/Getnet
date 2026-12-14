@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Correo - Soporte Getnet</title>
+    <title>Generador de Correo de Soporte POS - Getnet (pc Factory)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -44,7 +44,7 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Generador de Correo de Soporte Getnet — PC Factory</h1>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Generador de Correo de Soporte POS - Getnet (pc Factory)</h1>
                     <p class="text-xs sm:text-sm text-slate-500">Completa los datos para generar el reporte técnico de terminal POS</p>
                 </div>
             </div>
@@ -88,8 +88,6 @@
                                 <option value="">Selecciona una tienda...</option>
                                 <option value="Antofagasta">Antofagasta</option>
                                 <option value="Arauco Maipú 2">Arauco Maipú 2</option>
-                                <option value="Bicentenario">Bicentenario</option>
-                                <option value="Bodenor">Bodenor</option>
                                 <option value="Cantagallo">Cantagallo</option>
                                 <option value="Chillán">Chillán</option>
                                 <option value="Concepción">Concepción</option>
@@ -391,7 +389,7 @@
         const FIXED_TO = 'getnetprime@getnet.cl';
         const BASE_CC = 'soporte@pcfactory.cl';
 
-        // Base de datos completa de las 30 tiendas de PC Factory
+        // Base de datos completa de las 28 tiendas de pc Factory
         const STORES_DB = {
             "Antofagasta": {
                 direccion: "Avenida Balmaceda 2472, Antofagasta.",
@@ -412,26 +410,6 @@
                 subjefeNombre: "Phillipp Galaz B.",
                 subjefeEmail: "pgalaz@pcfactory.cl",
                 subjefeTelefono: "+56982024201"
-            },
-            "Bicentenario": {
-                direccion: "",
-                horario: "",
-                jefeNombre: "",
-                jefeEmail: "",
-                jefeTelefono: "",
-                subjefeNombre: "",
-                subjefeEmail: "",
-                subjefeTelefono: ""
-            },
-            "Bodenor": {
-                direccion: "",
-                horario: "",
-                jefeNombre: "",
-                jefeEmail: "",
-                jefeTelefono: "",
-                subjefeNombre: "",
-                subjefeEmail: "",
-                subjefeTelefono: ""
             },
             "Cantagallo": {
                 direccion: "Avenida Las Condes 12340, Vitacura.",
@@ -676,7 +654,7 @@
             "Viña del Mar": {
                 direccion: "Avenida Valparaíso 459, Viña del Mar.",
                 horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
-                jefeNombre: "Viviana Olguín L.",
+                jefeNombre: "Viviana Olguin L.",
                 jefeEmail: "volguin@pcfactory.cl",
                 jefeTelefono: "+56993264667",
                 subjefeNombre: "Alexis Silva P.",
@@ -1059,7 +1037,7 @@ ${previewContactLines.join('\n')}`;
                 copyBtnText.textContent = '¡Copiado!';
                 copyBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
                 copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-                showToast('¡Correo copiado al portapapeles!');
+                showToast('¡Correo copiado!');
 
                 clearTimeout(copyBtnTimer);
                 copyBtnTimer = setTimeout(() => {
