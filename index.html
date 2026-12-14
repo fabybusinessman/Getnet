@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Correo - Soporte Getnet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        getnet: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Encabezado principal -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-getnet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <!-- Ícono de terminal POS / soporte -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Generador de Correo de Soporte Getnet — PC Factory</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Completa los datos para generar el reporte técnico de terminal POS</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="completionBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                    0 / 10 campos completados
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal: Dos columnas en pantallas grandes, apilado en móviles -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- Columna Izquierda: Formulario -->
+            <section class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+                    <h2 class="text-base font-semibold text-slate-900">Datos del reporte</h2>
+                    <span class="text-xs text-slate-400">Los textos grises son solo ejemplos</span>
+                </div>
+
+                <form id="supportForm" class="space-y-5" autocomplete="off">
+                    <!-- Sección 1: Tienda y Problema -->
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="tienda" class="block text-sm font-medium text-slate-700">Tienda</label>
+                                <span id="autofillStatus" class="hidden text-xs font-medium text-emerald-600 items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Datos autocompletados
+                                </span>
+                            </div>
+                            <select
+                                id="tienda"
+                                name="tienda"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                            >
+                                <option value="">Selecciona una tienda...</option>
+                                <option value="Antofagasta">Antofagasta</option>
+                                <option value="Arauco Maipú 2">Arauco Maipú 2</option>
+                                <option value="Bicentenario">Bicentenario</option>
+                                <option value="Bodenor">Bodenor</option>
+                                <option value="Cantagallo">Cantagallo</option>
+                                <option value="Chillán">Chillán</option>
+                                <option value="Concepción">Concepción</option>
+                                <option value="Curicó">Curicó</option>
+                                <option value="Huérfanos">Huérfanos</option>
+                                <option value="La Serena">La Serena</option>
+                                <option value="Las Condes 2">Las Condes 2</option>
+                                <option value="Los Ángeles">Los Ángeles</option>
+                                <option value="Mall Cenco Costanera">Mall Cenco Costanera</option>
+                                <option value="Mall Cenco Florida">Mall Cenco Florida</option>
+                                <option value="Mall Plaza Calama">Mall Plaza Calama</option>
+                                <option value="Mall Plaza Copiapó">Mall Plaza Copiapó</option>
+                                <option value="Mall Plaza Egaña">Mall Plaza Egaña</option>
+                                <option value="Mall Plaza El Trébol">Mall Plaza El Trébol</option>
+                                <option value="Mall Plaza Norte 2">Mall Plaza Norte 2</option>
+                                <option value="Mall Plaza Oeste">Mall Plaza Oeste</option>
+                                <option value="Mall Plaza Vespucio">Mall Plaza Vespucio</option>
+                                <option value="Manuel Montt">Manuel Montt</option>
+                                <option value="Open Kennedy">Open Kennedy</option>
+                                <option value="Osorno">Osorno</option>
+                                <option value="Puerto Montt">Puerto Montt</option>
+                                <option value="Talca">Talca</option>
+                                <option value="Temuco">Temuco</option>
+                                <option value="Valdivia">Valdivia</option>
+                                <option value="Viña del Mar">Viña del Mar</option>
+                                <option value="Vitacura">Vitacura</option>
+                            </select>
+                            <p id="autofillHint" class="mt-1.5 text-xs text-slate-400">
+                                Al elegir una tienda se completarán automáticamente su dirección, horario, contactos y copias (CC).
+                            </p>
+                        </div>
+
+                        <div>
+                            <label for="problema" class="block text-sm font-medium text-slate-700 mb-1.5">Problema técnico</label>
+                            <textarea
+                                id="problema"
+                                name="problema"
+                                rows="3"
+                                placeholder='Al conectar el dispositivo al puerto usb del pc enciende, pero se queda cargando con la leyenda "Connecting EMV..." y no avanza de ese paso.'
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition resize-y"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Sección 2: Información del terminal -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Información del terminal</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sn" class="block text-sm font-medium text-slate-700 mb-1.5">S/N</label>
+                                <input
+                                    type="text"
+                                    id="sn"
+                                    name="sn"
+                                    value=""
+                                    placeholder="803-307-189"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                >
+                            </div>
+                            <div>
+                                <label for="codTerminal" class="block text-sm font-medium text-slate-700 mb-1.5">Cód. Terminal</label>
+                                <input
+                                    type="text"
+                                    id="codTerminal"
+                                    name="codTerminal"
+                                    value=""
+                                    placeholder="30000621"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección 3: Ubicación y horarios -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Ubicación y horarios</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="direccion" class="block text-sm font-medium text-slate-700 mb-1.5">Dirección</label>
+                                <input
+                                    type="text"
+                                    id="direccion"
+                                    name="direccion"
+                                    value=""
+                                    placeholder="Independencia 491, Valdivia."
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                >
+                            </div>
+                            <div>
+                                <label for="horario" class="block text-sm font-medium text-slate-700 mb-1.5">Horario de atención</label>
+                                <input
+                                    type="text"
+                                    id="horario"
+                                    name="horario"
+                                    value=""
+                                    placeholder="Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección 4: Contactos en tienda -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Contactos en tienda</h3>
+                        <div class="space-y-4">
+                            <!-- Jefe de tienda -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="jefeNombre" class="block text-sm font-medium text-slate-700 mb-1.5">Jefe de tienda - Nombre</label>
+                                    <input
+                                        type="text"
+                                        id="jefeNombre"
+                                        name="jefeNombre"
+                                        value=""
+                                        placeholder="Matías Subiabre F."
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="jefeTelefono" class="block text-sm font-medium text-slate-700 mb-1.5">Jefe de tienda - Teléfono</label>
+                                    <input
+                                        type="tel"
+                                        id="jefeTelefono"
+                                        name="jefeTelefono"
+                                        value=""
+                                        placeholder="+56940516595"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Subjefe de tienda -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="subjefeNombre" class="block text-sm font-medium text-slate-700 mb-1.5">Subjefe de tienda - Nombre</label>
+                                    <input
+                                        type="text"
+                                        id="subjefeNombre"
+                                        name="subjefeNombre"
+                                        value=""
+                                        placeholder="Luis Sante F."
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="subjefeTelefono" class="block text-sm font-medium text-slate-700 mb-1.5">Subjefe de tienda - Teléfono</label>
+                                    <input
+                                        type="tel"
+                                        id="subjefeTelefono"
+                                        name="subjefeTelefono"
+                                        value=""
+                                        placeholder="+56940516595"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-getnet-500 focus:ring-2 focus:ring-getnet-500/20 focus:outline-none transition"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Columna Derecha: Vista previa en tiempo real (fija en pantallas grandes) -->
+            <section class="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <!-- Barra superior de la vista previa -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Vista previa en tiempo real
+                            </h2>
+                            <span class="text-xs text-slate-500">Actualización automática</span>
+                        </div>
+
+                        <!-- Destinatarios, copias y asunto -->
+                        <div class="text-xs text-slate-600 pt-2 border-t border-slate-200/80 space-y-2">
+                            <!-- Para -->
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-semibold text-slate-700 w-12 shrink-0">Para:</span>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-getnet-50 text-getnet-700 border border-getnet-100">
+                                    getnetprime@getnet.cl
+                                </span>
+                            </div>
+
+                            <!-- CC -->
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5 flex-1">
+                                    <span class="font-semibold text-slate-700 w-12 shrink-0">CC:</span>
+                                    <div id="previewCcChips" class="flex flex-wrap items-center gap-1.5"></div>
+                                </div>
+                                <button
+                                    type="button"
+                                    id="copyCcBtn"
+                                    class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+                                    title="Copiar correos en copia"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    <span id="copyCcBtnText">Copiar CC</span>
+                                </button>
+                            </div>
+
+                            <!-- Asunto -->
+                            <div class="flex items-start justify-between gap-2 pt-0.5">
+                                <div class="flex items-start gap-1.5 flex-1 min-w-0">
+                                    <span class="font-semibold text-slate-700 w-12 shrink-0 pt-0.5">Asunto:</span>
+                                    <span id="previewSubject" class="text-slate-900 font-medium break-words leading-snug"></span>
+                                </div>
+                                <button
+                                    type="button"
+                                    id="copySubjectBtn"
+                                    class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+                                    title="Copiar asunto del correo"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    <span id="copySubjectBtnText">Copiar asunto</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuerpo del correo -->
+                    <div class="p-5 sm:p-6">
+                        <div
+                            id="emailPreview"
+                            class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800 bg-slate-50/70 border border-slate-200 rounded-xl p-4 sm:p-5 select-all"
+                        ></div>
+                    </div>
+
+                    <!-- Aviso importante sobre la foto -->
+                    <div class="px-5 sm:px-6 pb-4">
+                        <div class="flex items-start gap-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3.5 text-xs sm:text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <p>
+                                <strong>Recuerda adjuntar la fotografía:</strong> Al abrir Gmail o pegar el correo, reemplaza <code class="bg-amber-100 px-1 py-0.5 rounded font-semibold">(FOTO)</code> o adjunta directamente la imagen de evidencia antes de enviarlo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <button
+                            type="button"
+                            id="gmailBtn"
+                            class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-getnet-600 hover:bg-getnet-700 active:scale-[0.99] text-white text-sm font-medium shadow-sm transition cursor-pointer"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                            <span>Abrir en Gmail</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="copyBtn"
+                            class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-medium shadow-sm transition cursor-pointer"
+                        >
+                            <svg id="copyIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span id="copyBtnText">Copiar correo</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clearBtn"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-700 border border-slate-300 text-sm font-medium transition cursor-pointer"
+                            title="Vaciar todos los campos"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span>Limpiar formulario</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Notificación flotante (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toastMessage">¡Copiado!</span>
+        </div>
+    </div>
+
+    <script>
+        // Destinatario principal y copia base fijos
+        const FIXED_TO = 'getnetprime@getnet.cl';
+        const BASE_CC = 'soporte@pcfactory.cl';
+
+        // Base de datos completa de las 30 tiendas de PC Factory
+        const STORES_DB = {
+            "Antofagasta": {
+                direccion: "Avenida Balmaceda 2472, Antofagasta.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Javier Camus C.",
+                jefeEmail: "jcamus@pcfactory.cl",
+                jefeTelefono: "+56963751678",
+                subjefeNombre: "Edward Hernández P.",
+                subjefeEmail: "ehernandezp@pcfactory.cl",
+                subjefeTelefono: "+56963751678"
+            },
+            "Arauco Maipú 2": {
+                direccion: "Avenida Américo Vespucio 399, local 395, Maipú.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Rodrigo Alarcón L.",
+                jefeEmail: "ralarcon@pcfactory.cl",
+                jefeTelefono: "+56982024201",
+                subjefeNombre: "Phillipp Galaz B.",
+                subjefeEmail: "pgalaz@pcfactory.cl",
+                subjefeTelefono: "+56982024201"
+            },
+            "Bicentenario": {
+                direccion: "",
+                horario: "",
+                jefeNombre: "",
+                jefeEmail: "",
+                jefeTelefono: "",
+                subjefeNombre: "",
+                subjefeEmail: "",
+                subjefeTelefono: ""
+            },
+            "Bodenor": {
+                direccion: "",
+                horario: "",
+                jefeNombre: "",
+                jefeEmail: "",
+                jefeTelefono: "",
+                subjefeNombre: "",
+                subjefeEmail: "",
+                subjefeTelefono: ""
+            },
+            "Cantagallo": {
+                direccion: "Avenida Las Condes 12340, Vitacura.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Davis Rojas F.",
+                jefeEmail: "drojasf@pcfactory.cl",
+                jefeTelefono: "+56944465015",
+                subjefeNombre: "Claudio Olivares L.",
+                subjefeEmail: "colivaresl@pcfactory.cl",
+                subjefeTelefono: "+56944465015"
+            },
+            "Chillán": {
+                direccion: "El Roble 856, Chillán.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Sergio Larenas R.",
+                jefeEmail: "slarenas@pcfactory.cl",
+                jefeTelefono: "+56956161493",
+                subjefeNombre: "",
+                subjefeEmail: "",
+                subjefeTelefono: ""
+            },
+            "Concepción": {
+                direccion: "Barros Arana 746, Concepción.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Filomena Ríos B.",
+                jefeEmail: "frios@pcfactory.cl",
+                jefeTelefono: "+56964221644",
+                subjefeNombre: "Andy Salinas V.",
+                subjefeEmail: "asalinas@pcfactory.cl",
+                subjefeTelefono: "+56964221644"
+            },
+            "Curicó": {
+                direccion: "Yungay 633, Curicó.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Marcelo Mora G.",
+                jefeEmail: "morag@pcfactory.cl",
+                jefeTelefono: "+56988116348",
+                subjefeNombre: "Robinson Rivas M.",
+                subjefeEmail: "rrivas@pcfactory.cl",
+                subjefeTelefono: "+56988116348"
+            },
+            "Huérfanos": {
+                direccion: "Huérfanos 1081, Santiago.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Verónica Maublen J.",
+                jefeEmail: "vmaublen@pcfactory.cl",
+                jefeTelefono: "+56989237508",
+                subjefeNombre: "Juan Valdés A.",
+                subjefeEmail: "jvaldes@pcfactory.cl",
+                subjefeTelefono: "+56989237508"
+            },
+            "La Serena": {
+                direccion: "Arturo Prat 620, La Serena.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Felipe Herrera D.",
+                jefeEmail: "fherrerad@pcfactory.cl",
+                jefeTelefono: "+56935628314",
+                subjefeNombre: "José Miranda G.",
+                subjefeEmail: "jmiranda@pcfactory.cl",
+                subjefeTelefono: "+56935628314"
+            },
+            "Las Condes 2": {
+                direccion: "Avenida Las Condes 8199, Las Condes.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Miguel Vergara R.",
+                jefeEmail: "mvergararo@pcfactory.cl",
+                jefeTelefono: "+56950056936",
+                subjefeNombre: "Michael Sanhueza C.",
+                subjefeEmail: "msanhueza@pcfactory.cl",
+                subjefeTelefono: "+56950056936"
+            },
+            "Los Ángeles": {
+                direccion: "Colo Colo 361, Los Ángeles.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Carolina San Martín S.",
+                jefeEmail: "csanmartin@pcfactory.cl",
+                jefeTelefono: "+56971247204",
+                subjefeNombre: "Rodrigo Sánchez S.",
+                subjefeEmail: "rsanchez@pcfactory.cl",
+                subjefeTelefono: "+56971247204"
+            },
+            "Mall Cenco Costanera": {
+                direccion: "Avenida Andrés Bello 2447, local 196, Providencia.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Daniel Muñoz P.",
+                jefeEmail: "dmunozp@pcfactory.cl",
+                jefeTelefono: "+56963095403",
+                subjefeNombre: "Cristóbal Orellana D.",
+                subjefeEmail: "corellanad@pcfactory.cl",
+                subjefeTelefono: "+56963095403"
+            },
+            "Mall Cenco Florida": {
+                direccion: "Avenida Vicuña Mackenna Oriente 6100, Local 2095, La Florida.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Francisco Labbé A.",
+                jefeEmail: "flabbe@pcfactory.cl",
+                jefeTelefono: "+56950660195",
+                subjefeNombre: "Melanie Riveros R.",
+                subjefeEmail: "mriveros@pcfactory.cl",
+                subjefeTelefono: "+56950660195"
+            },
+            "Mall Plaza Calama": {
+                direccion: "Avenida Balmaceda 3242, B 280, Calama.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Julio García R.",
+                jefeEmail: "jgarciar@pcfactory.cl",
+                jefeTelefono: "+56975921451",
+                subjefeNombre: "Víctor Urrelo A.",
+                subjefeEmail: "vurrelo@pcfactory.cl",
+                subjefeTelefono: "+56975921451"
+            },
+            "Mall Plaza Copiapó": {
+                direccion: "Mall Plaza Maipú 109, Copiapó.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Víctor Olave C.",
+                jefeEmail: "volave@pcfactory.cl",
+                jefeTelefono: "+56982955713",
+                subjefeNombre: "Cristóbal Vargas P.",
+                subjefeEmail: "cvargasp@pcfactory.cl",
+                subjefeTelefono: "+56982955713"
+            },
+            "Mall Plaza Egaña": {
+                direccion: "Av. Larraín 5862, piso 3, La Reina.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Hernán Hurtado G.",
+                jefeEmail: "hrhurtadog@pcfactory.cl",
+                jefeTelefono: "+56995580310",
+                subjefeNombre: "José Belemmi A.",
+                subjefeEmail: "jbelemmi@pcfactory.cl",
+                subjefeTelefono: "+56995580310"
+            },
+            "Mall Plaza El Trébol": {
+                direccion: "Avenida Presidente Jorge Alessandri Rodríguez 3177, Local C-218B, Talcahuano.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Katherine Chávez M.",
+                jefeEmail: "kchavez@pcfactory.cl",
+                jefeTelefono: "+56975892890",
+                subjefeNombre: "Alberto Díaz Q.",
+                subjefeEmail: "adiazq@pcfactory.cl",
+                subjefeTelefono: "+56975892890"
+            },
+            "Mall Plaza Norte 2": {
+                direccion: "Avenida Américo Vespucio 1737, Local 1325, Huechuraba.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Ana Candia L.",
+                jefeEmail: "acandia@pcfactory.cl",
+                jefeTelefono: "+56964216823",
+                subjefeNombre: "Patricio Galdames D.",
+                subjefeEmail: "pgaldames@pcfactory.cl",
+                subjefeTelefono: "+56964216823"
+            },
+            "Mall Plaza Oeste": {
+                direccion: "Avenida Américo Vespucio 1501, local 303, Cerrillos.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Gabriel Rojas A.",
+                jefeEmail: "grojas@pcfactory.cl",
+                jefeTelefono: "+56961592453",
+                subjefeNombre: "Carlos Gómez P.",
+                subjefeEmail: "cgomezp@pcfactory.cl",
+                subjefeTelefono: "+56961592453"
+            },
+            "Mall Plaza Vespucio": {
+                direccion: "Avenida Vicuña Mackenna Oriente 7110, local 322-324, La Florida.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Eduardo Bettancourt C.",
+                jefeEmail: "ebettancourt@pcfactory.cl",
+                jefeTelefono: "+56967691207",
+                subjefeNombre: "Cristofer Krause A.",
+                subjefeEmail: "ckrause@pcfactory.cl",
+                subjefeTelefono: "+56967691207"
+            },
+            "Manuel Montt": {
+                direccion: "Avenida Manuel Montt 170, Providencia.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "José Miguel Vega P.",
+                jefeEmail: "jmvega@pcfactory.cl",
+                jefeTelefono: "+56945954714",
+                subjefeNombre: "Manuel Vera C.",
+                subjefeEmail: "mvera@pcfactory.cl",
+                subjefeTelefono: "+56945954714"
+            },
+            "Open Kennedy": {
+                direccion: "Avenida Presidente Kennedy 5601, Local L3-04, Las Condes.",
+                horario: "Lunes a Domingo 10:00 a 21:30",
+                jefeNombre: "Alexis Valdes A.",
+                jefeEmail: "avaldes@pcfactory.cl",
+                jefeTelefono: "+56999340517",
+                subjefeNombre: "Javier Labbé P.",
+                subjefeEmail: "jlabbe@pcfactory.cl",
+                subjefeTelefono: "+56999340517"
+            },
+            "Osorno": {
+                direccion: "Lord Cochrane 658, Osorno.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "",
+                jefeEmail: "",
+                jefeTelefono: "",
+                subjefeNombre: "Julio Jara S.",
+                subjefeEmail: "jcjara@pcfactory.cl",
+                subjefeTelefono: "+56957352362"
+            },
+            "Puerto Montt": {
+                direccion: "Juan Soler Manfredini 131 Nivel 4, local 300, Puerto Montt.",
+                horario: "Lunes a Sábado 10:00 a 21:00 / Domingos y festivos 11:00 a 21:00",
+                jefeNombre: "Gabriel Araya C.",
+                jefeEmail: "garaya@pcfactory.cl",
+                jefeTelefono: "+56955172891",
+                subjefeNombre: "Hans Peters M.",
+                subjefeEmail: "hpeters@pcfactory.cl",
+                subjefeTelefono: "+56955172891"
+            },
+            "Talca": {
+                direccion: "Calle 1 Sur 1309, Talca.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Álvaro Cordero L.",
+                jefeEmail: "acordero@pcfactory.cl",
+                jefeTelefono: "+56995163004",
+                subjefeNombre: "Pablo Calderón R.",
+                subjefeEmail: "pcalderonr@pcfactory.cl",
+                subjefeTelefono: "+56995163004"
+            },
+            "Temuco": {
+                direccion: "Avenida Alemania 940, Temuco.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Erick Matus G.",
+                jefeEmail: "ematus@pcfactory.cl",
+                jefeTelefono: "+56932748586",
+                subjefeNombre: "Lorenzo Navarrete B.",
+                subjefeEmail: "lnavarrete@pcfactory.cl",
+                subjefeTelefono: "+56932748586"
+            },
+            "Valdivia": {
+                direccion: "Independencia 491, Valdivia.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Matías Subiabre F.",
+                jefeEmail: "msubiabre@pcfactory.cl",
+                jefeTelefono: "+56940516595",
+                subjefeNombre: "Luis Sante F.",
+                subjefeEmail: "jsante@pcfactory.cl",
+                subjefeTelefono: "+56940516595"
+            },
+            "Viña del Mar": {
+                direccion: "Avenida Valparaíso 459, Viña del Mar.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "Viviana Olguín L.",
+                jefeEmail: "volguin@pcfactory.cl",
+                jefeTelefono: "+56993264667",
+                subjefeNombre: "Alexis Silva P.",
+                subjefeEmail: "alsilva@pcfactory.cl",
+                subjefeTelefono: "+56993264667"
+            },
+            "Vitacura": {
+                direccion: "Avenida Vitacura 6767, Vitacura.",
+                horario: "Lunes a Viernes 09:30 a 19:00 / Sábado 10:00 a 14:00",
+                jefeNombre: "José Sepúlveda D.",
+                jefeEmail: "jsepulvedad@pcfactory.cl",
+                jefeTelefono: "+56954736953",
+                subjefeNombre: "",
+                subjefeEmail: "",
+                subjefeTelefono: ""
+            }
+        };
+
+        // Referencias a los campos del formulario
+        const fields = {
+            tienda: document.getElementById('tienda'),
+            problema: document.getElementById('problema'),
+            sn: document.getElementById('sn'),
+            codTerminal: document.getElementById('codTerminal'),
+            direccion: document.getElementById('direccion'),
+            horario: document.getElementById('horario'),
+            jefeNombre: document.getElementById('jefeNombre'),
+            jefeTelefono: document.getElementById('jefeTelefono'),
+            subjefeNombre: document.getElementById('subjefeNombre'),
+            subjefeTelefono: document.getElementById('subjefeTelefono')
+        };
+
+        // Referencias a elementos de la interfaz
+        const emailPreview = document.getElementById('emailPreview');
+        const previewCcChips = document.getElementById('previewCcChips');
+        const previewSubject = document.getElementById('previewSubject');
+        const completionBadge = document.getElementById('completionBadge');
+        const autofillStatus = document.getElementById('autofillStatus');
+        const autofillHint = document.getElementById('autofillHint');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const copyCcBtn = document.getElementById('copyCcBtn');
+        const copyCcBtnText = document.getElementById('copyCcBtnText');
+        const copySubjectBtn = document.getElementById('copySubjectBtn');
+        const copySubjectBtnText = document.getElementById('copySubjectBtnText');
+        const gmailBtn = document.getElementById('gmailBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        let toastTimer = null;
+        let copyBtnTimer = null;
+        let copyCcTimer = null;
+        let copySubjectTimer = null;
+        let highlightTimer = null;
+
+        /**
+         * Escapa caracteres HTML para renderizar de forma segura en la vista previa enriquecida.
+         */
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /**
+         * Obtiene el valor limpio de un campo o devuelve el marcador entre corchetes si está vacío.
+         */
+        function getVal(field, fallback) {
+            const val = field.value.trim();
+            return val !== '' ? val : fallback;
+        }
+
+        /**
+         * Genera el asunto fijo oficial de PC Factory según la tienda seleccionada.
+         */
+        function buildPlainSubject() {
+            const tiendaVal = fields.tienda.value.trim();
+            return `78.885.550-8 PC FACTORY - Problemas de Conexión Máquina POS (${tiendaVal || '[Tienda]'})`;
+        }
+
+        /**
+         * Obtiene la lista de correos en copia (CC): siempre soporte@pcfactory.cl + Jefe y/o Subjefe de la tienda.
+         */
+        function getCcList() {
+            const list = [BASE_CC];
+            const storeKey = fields.tienda.value.trim();
+            const storeData = STORES_DB[storeKey];
+
+            if (storeData) {
+                if (storeData.jefeEmail && !list.includes(storeData.jefeEmail)) {
+                    list.push(storeData.jefeEmail);
+                }
+                if (storeData.subjefeEmail && !list.includes(storeData.subjefeEmail)) {
+                    list.push(storeData.subjefeEmail);
+                }
+            }
+            return list;
+        }
+
+        /**
+         * Determina qué cargos deben incluirse en el bloque de contactos (regla inteligente de contactos).
+         */
+        function getActiveContactRoles() {
+            const storeKey = fields.tienda.value.trim();
+            const storeData = STORES_DB[storeKey];
+
+            const userHasJefe = fields.jefeNombre.value.trim() !== '' || fields.jefeTelefono.value.trim() !== '';
+            const userHasSubjefe = fields.subjefeNombre.value.trim() !== '' || fields.subjefeTelefono.value.trim() !== '';
+
+            // Si la tienda existe en la base de datos y tiene al menos un contacto registrado
+            if (storeData && (storeData.jefeNombre || storeData.subjefeNombre)) {
+                const showJefe = Boolean(storeData.jefeNombre) || userHasJefe;
+                const showSubjefe = Boolean(storeData.subjefeNombre) || userHasSubjefe;
+                return { showJefe, showSubjefe };
+            }
+
+            // Si no hay tienda seleccionada o es una tienda sin datos (Bicentenario / Bodenor):
+            // si el usuario llenó solo uno manualmente, mostrar ese; si no llenó ninguno, mostrar ambos placeholders.
+            if (userHasJefe && !userHasSubjefe) {
+                return { showJefe: true, showSubjefe: false };
+            }
+            if (!userHasJefe && userHasSubjefe) {
+                return { showJefe: false, showSubjefe: true };
+            }
+            return { showJefe: true, showSubjefe: true };
+        }
+
+        /**
+         * Genera el texto plano exacto del cuerpo del correo según la plantilla requerida.
+         */
+        function buildPlainEmail() {
+            const tienda = getVal(fields.tienda, '[Tienda]');
+            const problema = getVal(fields.problema, '[Problema]');
+            const sn = getVal(fields.sn, '[S/N]');
+            const codTerminal = getVal(fields.codTerminal, '[Cód. Terminal]');
+            const direccion = getVal(fields.direccion, '[Dirección]');
+            const horario = getVal(fields.horario, '[Horario de atención]');
+            const jefeNombre = getVal(fields.jefeNombre, '[Nombre Jefe de tienda]');
+            const jefeTelefono = getVal(fields.jefeTelefono, '[Teléfono Jefe de tienda]');
+            const subjefeNombre = getVal(fields.subjefeNombre, '[Nombre Subjefe de tienda]');
+            const subjefeTelefono = getVal(fields.subjefeTelefono, '[Teléfono Subjefe de tienda]');
+
+            const { showJefe, showSubjefe } = getActiveContactRoles();
+            const contactLines = [];
+            if (showJefe) {
+                contactLines.push(`- ${jefeNombre} (Jefe de tienda): ${jefeTelefono}`);
+            }
+            if (showSubjefe) {
+                contactLines.push(`- ${subjefeNombre} (Subjefe de tienda): ${subjefeTelefono}`);
+            }
+
+            return `Estimado equipo de soporte de Getnet,
+
+Me dirijo a ustedes para informar un inconveniente técnico con una terminal POS de nuestro local ubicado en ${tienda}. 
+
+El problema radica en ${problema}
+
+Adjunto evidencia:
+
+(FOTO)
+
+
+A continuación, detallo la información del terminal afectado:
+
+- S/N:  ${sn}
+- Cód. Terminal:  ${codTerminal}
+
+Datos de ubicación y horarios:
+
+- Dirección: ${direccion}
+- Horario de atención: ${horario}
+
+Contactos en tienda:
+
+${contactLines.join('\n')}`;
+        }
+
+        /**
+         * Formatea un valor para la vista previa HTML, resaltando en ámbar si aún es un marcador pendiente.
+         */
+        function formatPreviewToken(field, fallback) {
+            const val = field.value.trim();
+            if (val !== '') {
+                return `<span class="font-medium text-slate-900">${escapeHtml(val)}</span>`;
+            }
+            return `<span class="bg-amber-100 text-amber-800 px-1 py-0.5 rounded font-medium">${escapeHtml(fallback)}</span>`;
+        }
+
+        /**
+         * Autocompleta dirección, horario y contactos al seleccionar una tienda del combobox.
+         */
+        function handleStoreChange() {
+            const storeKey = fields.tienda.value.trim();
+            const storeData = STORES_DB[storeKey];
+            const autoFields = [
+                fields.direccion,
+                fields.horario,
+                fields.jefeNombre,
+                fields.jefeTelefono,
+                fields.subjefeNombre,
+                fields.subjefeTelefono
+            ];
+
+            if (storeData && (storeData.direccion || storeData.horario || storeData.jefeNombre || storeData.subjefeNombre)) {
+                fields.direccion.value = storeData.direccion || '';
+                fields.horario.value = storeData.horario || '';
+                fields.jefeNombre.value = storeData.jefeNombre || '';
+                fields.jefeTelefono.value = storeData.jefeTelefono || '';
+                fields.subjefeNombre.value = storeData.subjefeNombre || '';
+                fields.subjefeTelefono.value = storeData.subjefeTelefono || '';
+
+                // Mostrar confirmación sutil de autocompletado
+                autofillStatus.classList.remove('hidden');
+                autofillStatus.classList.add('inline-flex');
+                autofillHint.textContent = 'Datos cargados automáticamente. Puedes editarlos manualmente si lo necesitas.';
+
+                // Destello suave en los campos autocompletados con contenido
+                clearTimeout(highlightTimer);
+                autoFields.forEach(input => {
+                    if (input.value.trim() !== '') {
+                        input.classList.add('bg-emerald-50/70', 'border-emerald-400');
+                    } else {
+                        input.classList.remove('bg-emerald-50/70', 'border-emerald-400');
+                    }
+                });
+                highlightTimer = setTimeout(() => {
+                    autoFields.forEach(input => {
+                        input.classList.remove('bg-emerald-50/70', 'border-emerald-400');
+                    });
+                }, 1100);
+            } else {
+                // Opción vacía o tienda sin datos en base (Bicentenario / Bodenor)
+                autoFields.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('bg-emerald-50/70', 'border-emerald-400');
+                });
+                autofillStatus.classList.add('hidden');
+                autofillStatus.classList.remove('inline-flex');
+
+                if (storeKey) {
+                    autofillHint.textContent = 'Esta ubicación no tiene dirección ni contactos predefinidos; complétalos manualmente.';
+                } else {
+                    autofillHint.textContent = 'Al elegir una tienda se completarán automáticamente su dirección, horario, contactos y copias (CC).';
+                }
+            }
+
+            updatePreview();
+        }
+
+        /**
+         * Actualiza la vista previa en tiempo real, los chips de CC, el asunto y el contador de progreso.
+         */
+        function updatePreview() {
+            const tiendaVal = fields.tienda.value.trim();
+
+            // Renderizar asunto con resaltado ámbar si aún falta seleccionar tienda
+            if (tiendaVal !== '') {
+                previewSubject.innerHTML = `78.885.550-8 PC FACTORY - Problemas de Conexión Máquina POS (<span class="font-semibold text-slate-900">${escapeHtml(tiendaVal)}</span>)`;
+            } else {
+                previewSubject.innerHTML = `78.885.550-8 PC FACTORY - Problemas de Conexión Máquina POS (<span class="bg-amber-100 text-amber-800 px-1 py-0.5 rounded font-medium">[Tienda]</span>)`;
+            }
+
+            // Renderizar chips de CC
+            const ccEmails = getCcList();
+            previewCcChips.innerHTML = ccEmails.map((email, idx) => {
+                const isBase = idx === 0;
+                const classes = isBase
+                    ? 'bg-slate-200/70 text-slate-800 border-slate-300'
+                    : 'bg-blue-50 text-blue-700 border-blue-200';
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${classes}">${escapeHtml(email)}</span>`;
+            }).join('');
+
+            // Construir vista previa con marcadores resaltados
+            const tienda = formatPreviewToken(fields.tienda, '[Tienda]');
+            const problema = formatPreviewToken(fields.problema, '[Problema]');
+            const sn = formatPreviewToken(fields.sn, '[S/N]');
+            const codTerminal = formatPreviewToken(fields.codTerminal, '[Cód. Terminal]');
+            const direccion = formatPreviewToken(fields.direccion, '[Dirección]');
+            const horario = formatPreviewToken(fields.horario, '[Horario de atención]');
+            const jefeNombre = formatPreviewToken(fields.jefeNombre, '[Nombre Jefe de tienda]');
+            const jefeTelefono = formatPreviewToken(fields.jefeTelefono, '[Teléfono Jefe de tienda]');
+            const subjefeNombre = formatPreviewToken(fields.subjefeNombre, '[Nombre Subjefe de tienda]');
+            const subjefeTelefono = formatPreviewToken(fields.subjefeTelefono, '[Teléfono Subjefe de tienda]');
+
+            const { showJefe, showSubjefe } = getActiveContactRoles();
+            const previewContactLines = [];
+            if (showJefe) {
+                previewContactLines.push(`- ${jefeNombre} (Jefe de tienda): ${jefeTelefono}`);
+            }
+            if (showSubjefe) {
+                previewContactLines.push(`- ${subjefeNombre} (Subjefe de tienda): ${subjefeTelefono}`);
+            }
+
+            emailPreview.innerHTML = `Estimado equipo de soporte de Getnet,
+
+Me dirijo a ustedes para informar un inconveniente técnico con una terminal POS de nuestro local ubicado en ${tienda}. 
+
+El problema radica en ${problema}
+
+Adjunto evidencia:
+
+(FOTO)
+
+
+A continuación, detallo la información del terminal afectado:
+
+- S/N:  ${sn}
+- Cód. Terminal:  ${codTerminal}
+
+Datos de ubicación y horarios:
+
+- Dirección: ${direccion}
+- Horario de atención: ${horario}
+
+Contactos en tienda:
+
+${previewContactLines.join('\n')}`;
+
+            // Calcular progreso dinámicamente según los contactos requeridos por la tienda
+            const requiredKeys = ['tienda', 'problema', 'sn', 'codTerminal', 'direccion', 'horario'];
+            if (showJefe) {
+                requiredKeys.push('jefeNombre', 'jefeTelefono');
+            }
+            if (showSubjefe) {
+                requiredKeys.push('subjefeNombre', 'subjefeTelefono');
+            }
+
+            const filledCount = requiredKeys.filter(key => fields[key].value.trim() !== '').length;
+            completionBadge.textContent = `${filledCount} / ${requiredKeys.length} campos completados`;
+
+            if (filledCount === requiredKeys.length) {
+                completionBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+            } else {
+                completionBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
+            }
+        }
+
+        /**
+         * Muestra una notificación temporal en la esquina inferior derecha.
+         */
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2500);
+        }
+
+        /**
+         * Utilidad para copiar texto plano al portapapeles de forma compatible con iframes.
+         */
+        function copyTextToClipboard(text) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            return ok;
+        }
+
+        /**
+         * Copia el cuerpo completo del correo al portapapeles.
+         */
+        function copyEmailToClipboard() {
+            try {
+                copyTextToClipboard(buildPlainEmail());
+
+                copyBtnText.textContent = '¡Copiado!';
+                copyBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+                copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                showToast('¡Correo copiado al portapapeles!');
+
+                clearTimeout(copyBtnTimer);
+                copyBtnTimer = setTimeout(() => {
+                    copyBtnText.textContent = 'Copiar correo';
+                    copyBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+                    copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                }, 2000);
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente. Selecciona el texto manualmente.');
+            }
+        }
+
+        /**
+         * Copia los correos en copia (CC) separados por coma.
+         */
+        function copyCcToClipboard() {
+            try {
+                const ccText = getCcList().join(', ');
+                copyTextToClipboard(ccText);
+
+                copyCcBtnText.textContent = '¡Copiado!';
+                showToast('Correos en copia (CC) copiados');
+
+                clearTimeout(copyCcTimer);
+                copyCcTimer = setTimeout(() => {
+                    copyCcBtnText.textContent = 'Copiar CC';
+                }, 2000);
+            } catch (err) {
+                showToast('No se pudo copiar la lista de CC.');
+            }
+        }
+
+        /**
+         * Copia el asunto oficial al portapapeles.
+         */
+        function copySubjectToClipboard() {
+            try {
+                copyTextToClipboard(buildPlainSubject());
+
+                copySubjectBtnText.textContent = '¡Copiado!';
+                showToast('Asunto copiado al portapapeles');
+
+                clearTimeout(copySubjectTimer);
+                copySubjectTimer = setTimeout(() => {
+                    copySubjectBtnText.textContent = 'Copiar asunto';
+                }, 2000);
+            } catch (err) {
+                showToast('No se pudo copiar el asunto.');
+            }
+        }
+
+        /**
+         * Abre una nueva pestaña de Gmail con Para, CC, Asunto y Cuerpo prellenados y codificados.
+         */
+        function openInGmail() {
+            const cc = getCcList().join(',');
+            const asunto = buildPlainSubject();
+            const cuerpo = buildPlainEmail();
+
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(FIXED_TO)}&cc=${encodeURIComponent(cc)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Limpia todos los campos del formulario y restablece la vista previa.
+         */
+        function clearForm() {
+            Object.values(fields).forEach(field => {
+                field.value = '';
+                field.classList.remove('bg-emerald-50/70', 'border-emerald-400');
+            });
+            autofillStatus.classList.add('hidden');
+            autofillStatus.classList.remove('inline-flex');
+            autofillHint.textContent = 'Al elegir una tienda se completarán automáticamente su dirección, horario, contactos y copias (CC).';
+            updatePreview();
+            fields.tienda.focus();
+            showToast('Formulario limpiado');
+        }
+
+        // Evento especial de autocompletado al cambiar la tienda
+        fields.tienda.addEventListener('change', handleStoreChange);
+
+        // Escuchar cambios manuales en el resto de los campos en tiempo real
+        Object.entries(fields).forEach(([key, field]) => {
+            if (key !== 'tienda') {
+                field.addEventListener('input', updatePreview);
+                field.addEventListener('change', updatePreview);
+            }
+        });
+
+        // Asignar eventos a los botones
+        copyBtn.addEventListener('click', copyEmailToClipboard);
+        copyCcBtn.addEventListener('click', copyCcToClipboard);
+        copySubjectBtn.addEventListener('click', copySubjectToClipboard);
+        gmailBtn.addEventListener('click', openInGmail);
+        clearBtn.addEventListener('click', clearForm);
+
+        // Inicializar vista previa vacía al cargar
+        updatePreview();
+    </script>
+</body>
+</html>
